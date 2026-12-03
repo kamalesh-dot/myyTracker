@@ -1,0 +1,151 @@
+String gLang = 'en';
+
+String tr(String key) {
+  final v = _t[key];
+  if (v == null) return key;
+  return gLang == 'ta' ? v[1] : v[0];
+}
+
+const List<String> _monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const List<String> _monthsTa = ['ஜன', 'பிப்', 'மார்', 'ஏப்', 'மே', 'ஜூன்', 'ஜூலை', 'ஆக', 'செப்', 'அக்', 'நவ', 'டிச'];
+
+String monthName(int m) => (gLang == 'ta' ? _monthsTa : _monthsEn)[m - 1];
+
+String monthLabel(String key) {
+  final p = key.split('-');
+  return '${monthName(int.parse(p[1]))} ${p[0]}';
+}
+
+String daysLeftText(int d) {
+  if (d == 0) return gLang == 'ta' ? 'இன்று கடைசி நாள்' : 'Due today';
+  if (d > 0) return gLang == 'ta' ? '$d நாட்கள் உள்ளன' : '$d days left';
+  final n = -d;
+  return gLang == 'ta' ? '$n நாட்கள் தாமதம்' : 'Overdue by $n days';
+}
+
+const Map<String, List<String>> _t = {
+  'app_name': ['My Tracker', 'என் டிராக்கர்'],
+  'nav_tasks': ['Tasks', 'பணிகள்'],
+  'nav_finance': ['Finance', 'நிதி'],
+  'nav_home': ['Home', 'வீடு'],
+  'nav_budget': ['Budget', 'பட்ஜெட்'],
+  'title_tasks': ['Tasks', 'பணிகள்'],
+  'title_finance': ['Income & Expense', 'வருமானம் & செலவு'],
+  'title_home': ['Home Items', 'வீட்டுப் பொருட்கள்'],
+  'title_budget': ['Monthly Budget', 'மாத பட்ஜெட்'],
+  'add': ['Add', 'சேர்'],
+  'save': ['Save', 'சேமி'],
+  'cancel': ['Cancel', 'ரத்து செய்'],
+  'delete': ['Delete', 'நீக்கு'],
+  'edit': ['Edit', 'திருத்து'],
+  'ok': ['OK', 'சரி'],
+  'done': ['Done', 'முடிந்தது'],
+  'snooze': ['Snooze', 'தள்ளிவை'],
+  'minutes': ['min', 'நிமிடம்'],
+  'days': ['days', 'நாட்கள்'],
+  'title': ['Title', 'தலைப்பு'],
+  'note': ['Note', 'குறிப்பு'],
+  'date': ['Date', 'தேதி'],
+  'time': ['Time', 'நேரம்'],
+  'repeat': ['Repeat', 'மீண்டும்'],
+  'none': ['None', 'இல்லை'],
+  'daily': ['Daily', 'தினமும்'],
+  'weekly': ['Weekly', 'வாரந்தோறும்'],
+  'monthly': ['Monthly', 'மாதந்தோறும்'],
+  'high_priority': ['High priority (strongest alarm)', 'அதிக முக்கியம் (வலுவான அலாரம்)'],
+  'pre_reminder': ['Early reminder', 'முன்கூட்டிய நினைவூட்டல்'],
+  'new_task': ['New task', 'புதிய பணி'],
+  'enter_title': ['Please enter a title', 'தலைப்பை உள்ளிடவும்'],
+  'overdue': ['Overdue', 'தாமதமானவை'],
+  'today': ['Today', 'இன்று'],
+  'upcoming': ['Upcoming', 'வரவிருப்பவை'],
+  'completed': ['Completed', 'முடிந்தவை'],
+  'no_tasks': ['No tasks yet. Tap Add.', 'பணிகள் இல்லை. சேர் என்பதை தட்டவும்.'],
+  'task_due_now': ['Task is due now', 'பணி செய்ய வேண்டிய நேரம் இது'],
+  'task_pending': ['Still pending! Tap to open.', 'இன்னும் முடியவில்லை! திறக்க தட்டவும்.'],
+  'task_early': ['Coming up soon', 'விரைவில் வருகிறது'],
+  'income': ['Income', 'வருமானம்'],
+  'expense': ['Expense', 'செலவு'],
+  'balance': ['Balance', 'இருப்பு'],
+  'amount': ['Amount', 'தொகை'],
+  'category': ['Category', 'வகை'],
+  'no_entries': ['No entries this month.', 'இந்த மாதம் பதிவுகள் இல்லை.'],
+  'enter_amount': ['Please enter an amount', 'தொகையை உள்ளிடவும்'],
+  'new_entry': ['New entry', 'புதிய பதிவு'],
+  'cat_food': ['Food', 'உணவு'],
+  'cat_travel': ['Travel', 'பயணம்'],
+  'cat_bills': ['Bills', 'கட்டணங்கள்'],
+  'cat_rent': ['Rent', 'வாடகை'],
+  'cat_groceries': ['Groceries', 'மளிகை'],
+  'cat_gas': ['Gas', 'எரிவாயு'],
+  'cat_transport': ['Transport', 'போக்குவரத்து'],
+  'cat_savings': ['Savings', 'சேமிப்பு'],
+  'cat_salary': ['Salary', 'சம்பளம்'],
+  'cat_other': ['Other', 'மற்றவை'],
+  'item_name': ['Item name', 'பொருளின் பெயர்'],
+  'quantity': ['Quantity', 'அளவு'],
+  'unit': ['Unit', 'அலகு'],
+  'price': ['Price', 'விலை'],
+  'shop': ['Shop (optional)', 'கடை (விருப்பம்)'],
+  'purchase_date': ['Purchase date', 'வாங்கிய தேதி'],
+  'expected_days': ['Expected days it lasts', 'எத்தனை நாட்கள் வரும்'],
+  'remind_before': ['Remind before (days)', 'முன்கூட்டியே நினைவூட்ட (நாட்கள்)'],
+  'also_expense': ['Also add as expense', 'செலவாகவும் சேர்'],
+  'new_item': ['New item', 'புதிய பொருள்'],
+  'item_gas': ['Gas', 'எரிவாயு'],
+  'item_grocery': ['Grocery', 'மளிகை'],
+  'item_toiletries': ['Toiletries', 'சுகாதாரப் பொருட்கள்'],
+  'item_other': ['Other', 'மற்றவை'],
+  'unit_kg': ['kg', 'கிலோ'],
+  'unit_litre': ['litre', 'லிட்டர்'],
+  'unit_piece': ['piece', 'எண்ணிக்கை'],
+  'unit_cylinder': ['cylinder', 'சிலிண்டர்'],
+  'sug_gas': ['Gas cylinder', 'கேஸ் சிலிண்டர்'],
+  'sug_rice': ['Rice', 'அரிசி'],
+  'sug_oil': ['Oil', 'எண்ணெய்'],
+  'sug_milk': ['Milk', 'பால்'],
+  'sug_sugar': ['Sugar', 'சர்க்கரை'],
+  'sug_dal': ['Dal', 'பருப்பு'],
+  'finished': ['Finished', 'தீர்ந்துவிட்டது'],
+  'buy_again': ['Buy again', 'மீண்டும் வாங்கு'],
+  'not_in_stock': ['Not in stock', 'கையிருப்பு இல்லை'],
+  'no_items': ['No items yet. Tap Add.', 'பொருட்கள் இல்லை. சேர் என்பதை தட்டவும்.'],
+  'avg_days': ['Average lasts', 'சராசரியாக வரும்'],
+  'cost_per_day': ['Cost per day', 'ஒரு நாள் செலவு'],
+  'next_due': ['Next due', 'அடுத்த தேதி'],
+  'history': ['History', 'வரலாறு'],
+  'no_history': ['No finished cycles yet.', 'முடிந்த சுழற்சிகள் இல்லை.'],
+  'started': ['Started', 'தொடங்கியது'],
+  'lasted': ['Lasted', 'நீடித்தது'],
+  'in_use': ['In use', 'பயன்பாட்டில்'],
+  'item_due_title': ['Restock reminder', 'மீண்டும் வாங்க நினைவூட்டல்'],
+  'confirm_delete': ['Delete this?', 'இதை நீக்கலாமா?'],
+  'salary': ['Salary', 'சம்பளம்'],
+  'set_salary': ['Set salary', 'சம்பளத்தை உள்ளிடு'],
+  'budgeted': ['Budget', 'ஒதுக்கீடு'],
+  'spent': ['Spent', 'செலவு'],
+  'remaining': ['Left', 'மீதம்'],
+  'assigned': ['Assigned', 'ஒதுக்கியது'],
+  'unassigned': ['Not yet assigned', 'ஒதுக்கப்படாதது'],
+  'over_salary': ['Split is more than the salary', 'ஒதுக்கீடு சம்பளத்தை விட அதிகம்'],
+  'copy_last': ['Copy last month', 'கடந்த மாதத்தை நகலெடு'],
+  'nothing_to_copy': ['Nothing to copy from last month', 'நகலெடுக்க எதுவும் இல்லை'],
+  'add_category': ['Add category', 'வகை சேர்'],
+  'category_name': ['Category name', 'வகையின் பெயர்'],
+  'amount_or_percent': ['Enter amount or percent', 'தொகை அல்லது சதவீதம் உள்ளிடவும்'],
+  'budget_alert': ['Budget alert', 'பட்ஜெட் எச்சரிக்கை'],
+  'used_90': ['90% used', '90% செலவாகிவிட்டது'],
+  'over_budget': ['over budget', 'பட்ஜெட்டை மீறிவிட்டது'],
+  'language': ['Language', 'மொழி'],
+  'alert_setup': ['Alert setup', 'அலர்ட் அமைப்பு'],
+  'test_alarm': ['Test alarm (10 seconds)', 'சோதனை அலாரம் (10 வினாடி)'],
+  'test_set': ['Test alarm will ring in 10 seconds. Lock the phone to test.', '10 வினாடியில் அலாரம் ஒலிக்கும். போனை லாக் செய்து சோதிக்கவும்.'],
+  'setup_title': ['Allow alerts', 'அலர்ட்களை அனுமதிக்கவும்'],
+  'setup_body': [
+    'For strong reminders, allow notifications, exact alarms, and remove battery limits for this app. On Xiaomi, Oppo, Vivo and Realme phones also turn on Autostart in the app settings.',
+    'வலுவான நினைவூட்டல்களுக்கு, அறிவிப்புகள், துல்லிய அலாரம் மற்றும் பேட்டரி கட்டுப்பாடு நீக்கத்தை அனுமதிக்கவும். Xiaomi, Oppo, Vivo, Realme போன்களில் ஆப் செட்டிங்கில் Autostart ஐயும் இயக்கவும்.'
+  ],
+  'allow': ['Allow', 'அனுமதி'],
+  'open_settings': ['App settings', 'ஆப் செட்டிங்'],
+  'later': ['Later', 'பிறகு'],
+};
